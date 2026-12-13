@@ -2,6 +2,12 @@
 
 All notable changes to this repository are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [v1.1.0] - 2026-12-13
+
+### Changed
+- `index.html`: Replaced pitch-black `#000000` canvas with calm dark-slate OKLCH surfaces to eliminate text halation, compacted the hero above the fold with KPI cards and 1-click Copy Audit Prompt buttons, added a sticky jump-nav and 2px scroll-progress bar, converted the Five Laws section to TL;DR-first expandable cards paired with a Dual-Coding stat rail, made the 5-row benchmark SVG chart hover/keyboard interactive, added 1-tap severity filter pills to the Six Anti-Patterns table and a 10-second Tier Picker, added WCAG 2.2 SC 1.4.13 custom tooltips (zero native `title=` attributes), and added a full grayscale/black-toner `@media print` stylesheet.
+- `README.md` & `llms.txt`: Rewrote opening copy under the Two-Layer Plain-English and Scope-Preservation standard (`<= 22` words/sentence average) and updated theme descriptions to match `v1.1.0`.
+
 ## [v1.0.3] - 2026-11-30
 
 ### Changed
