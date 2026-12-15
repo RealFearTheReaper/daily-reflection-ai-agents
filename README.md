@@ -8,16 +8,16 @@ This is a lightweight context organization and daily (or on-demand) review patte
 
 | Artifact | Audience | Link |
 | :--- | :--- | :--- |
-| **Interactive Guide** (`index.html`) | Human engineers (calm dark-slate OKLCH theme, interactive benchmarks, grayscale-safe print) | [kalgsto.github.io/daily-reflection-ai-agents](https://kalgsto.github.io/daily-reflection-ai-agents/) |
-| **Agent Blueprint** (`AGENT_HARNESS_BLUEPRINT.md`) | AI coding and workflow agents (raw token-dense Markdown, zero HTML boilerplate) | [AGENT_HARNESS_BLUEPRINT.md](https://kalgsto.github.io/daily-reflection-ai-agents/AGENT_HARNESS_BLUEPRINT.md) |
-| **Discovery Index** (`llms.txt`) | Automated LLM crawlers and URL fetchers | [llms.txt](https://kalgsto.github.io/daily-reflection-ai-agents/llms.txt) |
+| **Interactive Guide** (`index.html`) | Human engineers (calm dark-slate OKLCH theme, interactive benchmarks, grayscale-safe print) | [realfearthereaper.github.io/daily-reflection-ai-agents](https://realfearthereaper.github.io/daily-reflection-ai-agents/) |
+| **Agent Blueprint** (`AGENT_HARNESS_BLUEPRINT.md`) | AI coding and workflow agents (raw token-dense Markdown, zero HTML boilerplate) | [AGENT_HARNESS_BLUEPRINT.md](https://realfearthereaper.github.io/daily-reflection-ai-agents/AGENT_HARNESS_BLUEPRINT.md) |
+| **Discovery Index** (`llms.txt`) | Automated LLM crawlers and URL fetchers | [llms.txt](https://realfearthereaper.github.io/daily-reflection-ai-agents/llms.txt) |
 
 ## Quick Start: Audit Your Existing AI Setup
 
-Share the raw [AGENT_HARNESS_BLUEPRINT.md](https://kalgsto.github.io/daily-reflection-ai-agents/AGENT_HARNESS_BLUEPRINT.md) link (or a local copy) with your AI assistant using this read-only prompt:
+Share the raw [AGENT_HARNESS_BLUEPRINT.md](https://realfearthereaper.github.io/daily-reflection-ai-agents/AGENT_HARNESS_BLUEPRINT.md) link (or a local copy) with your AI assistant using this read-only prompt:
 
 ```text
-Read https://kalgsto.github.io/daily-reflection-ai-agents/AGENT_HARNESS_BLUEPRINT.md in full before taking any action.
+Read https://realfearthereaper.github.io/daily-reflection-ai-agents/AGENT_HARNESS_BLUEPRINT.md in full before taking any action.
 1. Run Phase 0 and Phase 1 strictly READ-ONLY: discover which AI surfaces, memories, rules, skills, schedules, and MCP configs exist in my setup, and audit them against the 6 failure anti-patterns and token budgets.
 2. Do NOT modify any files or memories yet. Present a concise, confirm-first Diagnostic Matrix of contradictions, duplicates, and monoliths found in my actual environment, then recommend how Tier 1, Tier 2, or Tier 3 maps cleanly onto my stack.
 ```
