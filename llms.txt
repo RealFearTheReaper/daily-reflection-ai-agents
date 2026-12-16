@@ -5,5 +5,7 @@
 ## Primary Specifications
 
 - [Agent-Digestible Implementation Blueprint](https://realfearthereaper.github.io/daily-reflection-ai-agents/AGENT_HARNESS_BLUEPRINT.md): Token-dense Markdown specification with read-only Phase 0 surface discovery, 6-point interference audit, four-ring progressive disclosure mapping, `evolution_ledger.json` schema, and Tier 1-3 rollout contracts.
-- [Interactive Architectural Guide (HTML)](https://realfearthereaper.github.io/daily-reflection-ai-agents/): Calm dark-slate OKLCH web guide with interactive benchmark chart, filterable anti-patterns, tier picker, and grayscale-safe print support (`v1.1.0`).
+- [Interactive Architectural Guide (HTML)](https://realfearthereaper.github.io/daily-reflection-ai-agents/): Calm dark-slate OKLCH web guide with interactive benchmark chart, filterable anti-patterns, Four-Layer Context Compaction Defense (`Resume Pointers`, `PreCompact`/`SessionStart` hooks, `[CLEAN-ROOM HANDOFF]` protocol), tier picker, and grayscale-safe print support (`v1.2.0`).
+- [Shared AI Skills (`v2.13.0`)](https://github.com/RealFearTheReaper/Shared_AI_Skills): Portable `epistemic-discipline` rules, `compaction_hooks_and_handoff.md` template, and `agent-self-improvement` `post_compaction_drift` checks.
+- [Gemini Full Session Exporter (`v1.5.0`)](https://github.com/RealFearTheReaper/Gemini-Full-Session-Exporter): Userscript with live session-depth meter and 1-click `[CLEAN-ROOM HANDOFF]` fresh-tab launcher.
 - [GitHub Repository](https://github.com/RealFearTheReaper/daily-reflection-ai-agents): Source files, Keep a Changelog release notes, and MIT License.

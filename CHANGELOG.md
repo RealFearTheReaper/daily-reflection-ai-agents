@@ -2,6 +2,15 @@
 
 All notable changes to this repository are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [v1.2.0] - 2026-12-15
+
+### Added
+- `index.html`: Added the **Surviving Context Compaction: The Four-Layer Clean-Room Defense** section (`#compaction`) explaining *False Continuity*, presenting the 4-layer defense table (Cold-Start Gate, 5-Line Resume Pointers, Deterministic `PreCompact`/`SessionStart` Hooks & `post_compaction_drift` Audit, and 1-Click Clean-Room Handoff) with container-responsive mobile stacked cards, WCAG 1.4.13 `data-tip` tooltips, grayscale `@media print` styling, and links to `RealFearTheReaper/Shared_AI_Skills` (`v2.13.0`) and `RealFearTheReaper/Gemini-Full-Session-Exporter` (`v1.5.0`).
+- `AGENT_HARNESS_BLUEPRINT.md`: Added Section 6 (`Compaction Resilience & Clean-Room Handoff Protocol`) documenting the 4 layers, 5-line `Resume Pointers` template, `[CLEAN-ROOM HANDOFF]` sentinel format, and `PreCompact`/`SessionStart` hook recipe.
+
+### Changed
+- `llms.txt`, `README.md`, and `index.html`: Bumped version badge to `v1.2.0` and updated discovery summaries for the Four-Layer Context Compaction Defense.
+
 ## [v1.1.0] - 2026-12-13
 
 ### Changed

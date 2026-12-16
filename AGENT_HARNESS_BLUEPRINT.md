@@ -316,7 +316,41 @@ Inspired by [HyperAgents (DGM-H, arXiv:2603.19461)](https://arxiv.org/html/2603.
 2. **Propose Bounded Meta-Diffs Under Human Oversight:**
    - Present any proposed edit to `self-evolution-auditor/SKILL.md` or `verify_harness.py` under the exact same backup-first, confirm-first human approval gate. Never allow the auditor to weaken its own safety invariants (`confirm-first`, `backup-before-write`, or `secret-redaction`).
 
-## 6. Primary Research References
+## 6. Compaction Resilience & Clean-Room Handoff Protocol
+
+Long sessions degrade immediately after context compaction due to **False Continuity**: the compressed summary reminds the assistant *what* task is running, so it skips reloading *how* exact schemas, CLI flags, and invariants work. Pair daily reflection with four defensive layers (implemented in [RealFearTheReaper/Shared_AI_Skills](https://github.com/RealFearTheReaper/Shared_AI_Skills) `v2.13.0` and [RealFearTheReaper/Gemini-Full-Session-Exporter](https://github.com/RealFearTheReaper/Gemini-Full-Session-Exporter) `v1.5.0`):
+
+1. **Cold-Start Gate (Post-Compaction):** Treat every compaction boundary (`# Resuming from a compaction` or summary injection) as Turn 1. Re-read full governing skills, rules, and target files before editing persistent files or emitting structured handoffs.
+2. **Five-Line `Resume Pointers` Header:** On multi-step tasks (`8+` turns), pin this block at the top of `task.md` or `.handoff/ACTIVE_TASK.md`:
+
+```markdown
+## Resume Pointers
+- **Active Task:** <1-line goal and current step>
+- **Governing Skills & Rules:** <exact skill/rule paths to reload in full>
+- **Target Files / Artifacts:** <exact repo, spec, or output paths>
+- **Required Contracts:** <exact schema, header, encoding, or CLI flags>
+- **Next Verification Gate:** <exact command, linter, or browser test>
+```
+
+3. **Deterministic `PreCompact` / `SessionStart` Hooks & `post_compaction_drift` Audit:**
+   - Run a zero-LLM hook script (`.hooks/compaction_guard.py`, shipped in `Shared_AI_Skills` `skills/epistemic-discipline/templates/compaction_hooks_and_handoff.md`) on `PreCompact` to snapshot git branch/HEAD/dirty files plus `Resume Pointers` to `.handoff/LATEST_HANDOFF.md`, and on `SessionStart` to print a `< 15`-line Critical Invariants Card back into context.
+   - During the daily reflection pass (`agent-self-improvement`), inspect the 1-2 turns immediately following any compaction boundary for skipped skill/memory reloads or drifted schemas, tagging findings `post_compaction_drift`.
+
+4. **Phase-Gated `[CLEAN-ROOM HANDOFF]` Sentinel Protocol:**
+   - Never emit unsolicited handoffs during casual Q&A. Only at phase boundaries—either after compaction already fired or when a `12+`-turn research/audit thread enters a build/release phase—stage full specs to disk and emit a fenced `text` block starting on line 1 with the exact sentinel `[CLEAN-ROOM HANDOFF]`:
+
+```text
+[CLEAN-ROOM HANDOFF]
+1. Objective: <1-2 concise sentences>
+2. Verified State & Decisions: <settled facts, versions, and invariants>
+3. Active Files / Artifacts: <exact file paths or URLs>
+4. Governing Rules to Load: <skills/rules to re-read in full on Turn 1>
+5. Immediate Next Action: <first execution step and verification command>
+```
+
+   - In Gemini Web, the `Gemini Full Session Exporter` (`v1.5.0+`) detects `[CLEAN-ROOM HANDOFF]` blocks automatically, turns the toolbar pill emerald (`Handoff Ready`), and opens + pre-fills a fresh chat tab in 1 click (preserving `/u/<N>/app` multi-account routing).
+
+## 7. Primary Research References
 
 1. **ACE (Agentic Context Engineering):** Qizheng Zhang, Changran Hu, James Zou, Kunle Olukotun, et al. *Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models.* [https://arxiv.org/html/2510.04618v1](https://arxiv.org/html/2510.04618v1)
 2. **HyperAgents (DGM-H):** Jenny Zhang, Jakob Foerster, Jeff Clune, Minqi Jiang, Sam Devlin, Tatiana Shavrina, et al. *HyperAgents.* [https://arxiv.org/html/2603.19461v1](https://arxiv.org/html/2603.19461v1)

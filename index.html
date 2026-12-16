@@ -596,6 +596,34 @@ tr.tier-highlight {
   border-radius: var(--radius);
   padding: 26px 24px;
 }
+.prompt-band-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.85fr);
+  gap: 20px;
+  align-items: center;
+}
+.prompt-band-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.prompt-stat {
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.prompt-stat strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--accent);
+}
+.prompt-stat span {
+  font-size: 12px;
+  color: var(--mute);
+  line-height: 1.35;
+}
 .prompt-box {
   margin: 16px 0 0 0;
   padding: 16px;
@@ -694,8 +722,66 @@ ol.clean-list li::before {
 
 .nowrap { white-space: nowrap; }
 
+/* Four-Layer Compaction Defense Table (Container-Responsive Stacked Cards on <=600px) */
+.compaction-table-wrap {
+  container-type: inline-size;
+  margin-top: 16px;
+}
+.compaction-table th[scope="row"] {
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: normal;
+}
+.layer-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid oklch(0.45 0.08 182);
+  border-radius: 999px;
+  padding: 1px 7px;
+  margin-bottom: 4px;
+}
+@container (max-width: 600px) {
+  .compaction-table,
+  .compaction-table thead,
+  .compaction-table tbody,
+  .compaction-table tr,
+  .compaction-table th,
+  .compaction-table td {
+    display: block;
+    width: 100%;
+  }
+  .compaction-table thead { display: none; }
+  .compaction-table tbody tr {
+    border-bottom: 1px solid var(--hair-strong);
+    padding: 12px 14px;
+  }
+  .compaction-table tbody tr:last-child { border-bottom: 0; }
+  .compaction-table th[scope="row"],
+  .compaction-table td {
+    padding: 4px 0;
+    border-bottom: 0;
+  }
+  .compaction-table th[scope="row"] {
+    margin-bottom: 4px;
+  }
+  .compaction-table td::before {
+    content: attr(data-label) ": ";
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--mute);
+  }
+}
+
 @media (max-width: 900px) {
-  .hero-grid, .laws-layout, .habits-grid { grid-template-columns: 1fr; }
+  .hero-grid, .laws-layout, .habits-grid, .prompt-band-head { grid-template-columns: 1fr; }
   .stat-rail { position: static; }
   .hero-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -715,14 +801,15 @@ ol.clean-list li::before {
   body { background: #ffffff; color: #111111; font-size: 11pt; }
   .top-nav, .scroll-progress, .pill-bar, .wcag-tooltip, #copy-prompt-btn, #hero-copy-btn { display: none !important; }
   main { padding: 0; max-width: 100%; }
-  .kpi-card, .hero-callout, .law-card, .stat-rail, .chart-card, .table-wrap, .habit-card, .prompt-band, .pull-quote {
+  .kpi-card, .hero-callout, .law-card, .stat-rail, .chart-card, .table-wrap, .habit-card, .prompt-band, .pull-quote, .btn-secondary, .btn-primary, code {
     background: #ffffff !important;
     color: #111111 !important;
     border-color: #666666 !important;
     box-shadow: none !important;
     break-inside: avoid;
   }
-  p, td, li, figcaption, .kpi-label, .rail-desc { color: #222222 !important; }
+  code { border: 1px solid #999999 !important; }
+  p, td, li, figcaption, .kpi-label, .rail-desc, .tip-term { color: #222222 !important; }
   h1, h2, h3, .law-title, .kpi-num, .rail-val, a { color: #000000 !important; }
   th { background: #eeeeee !important; color: #000000 !important; border-bottom: 2px solid #000000 !important; }
   .sev-high { background: #ffffff !important; color: #000000 !important; border: 1.5px solid #000000 !important; }
@@ -730,6 +817,9 @@ ol.clean-list li::before {
   details.law-proof > summary { display: none; }
   details.law-proof > p { display: block !important; color: #222222 !important; }
   tr.hidden-row { display: table-row !important; }
+  .layer-badge { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000 !important; }
+  .compaction-table-wrap { container-type: normal !important; }
+  .compaction-table th[scope="row"] { background: #f5f5f5 !important; color: #000000 !important; border-bottom: 1px solid #666666 !important; }
 }
 </style>
 </head>
@@ -738,12 +828,13 @@ ol.clean-list li::before {
 
 <nav class="top-nav" aria-label="Section navigation">
   <div class="top-nav-inner">
-    <a class="brand-tag" href="#top">daily-reflection-ai-agents &middot; v1.1.0</a>
+    <a class="brand-tag" href="#top">daily-reflection-ai-agents &middot; v1.2.0</a>
     <div class="nav-links">
       <a href="#laws">5 Laws</a>
       <a href="#benchmarks">Benchmarks</a>
       <a href="#antipatterns">6 Anti-Patterns</a>
       <a href="#rings">4-Ring Stack</a>
+      <a href="#compaction">Compaction</a>
       <a href="#tiers">3 Tiers</a>
       <a href="#onboarding">Agent Prompt</a>
     </div>
@@ -1125,6 +1216,58 @@ ol.clean-list li::before {
     </div>
   </section>
 
+  <!-- SECTION 4B: Surviving Context Compaction -->
+  <section class="sec" id="compaction">
+    <h2>Surviving Context Compaction: The Four-Layer Clean-Room Defense</h2>
+    <p class="measure">
+      Long sessions degrade right after <span class="tip-term" tabindex="0" data-tip="Automatic compression of earlier turns into a shorter summary once the context window fills.">context compaction</span> due to <strong>False Continuity</strong>. The summary names <em>what</em> task is running, so the assistant feels warmed up and skips reloading <em>how</em> your exact schemas, flags, and invariants work.
+    </p>
+
+    <div class="table-wrap compaction-table-wrap" tabindex="0" role="region" aria-label="Four-layer context compaction defense">
+      <table class="compaction-table">
+        <thead>
+          <tr>
+            <th>Layer</th>
+            <th>Mechanism</th>
+            <th>Where It Runs</th>
+            <th>Failure Prevented</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span class="layer-badge">Layer 1</span><br>Cold-Start Gate</th>
+            <td data-label="Mechanism">Treat every compaction boundary as Turn 1; re-read full governing skills and rules before mutating files (<code>epistemic-discipline</code> Rule 13).</td>
+            <td data-label="Where It Runs">Any chat UI or IDE</td>
+            <td data-label="Failure Prevented">Stops guessed headers, stale CLI flags, and clobbered edits after summary injection.</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="layer-badge">Layer 2</span><br>5-Line Resume Pointers</th>
+            <td data-label="Mechanism">Pin active rules, target file paths, and required output contracts at the top of <code>task.md</code> or <code>HANDOFF.md</code>.</td>
+            <td data-label="Where It Runs">Sandboxes &amp; IDEs</td>
+            <td data-label="Failure Prevented">Eliminates post-summary guesswork on which full skill or spec to reload first.</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="layer-badge">Layer 3</span><br>Deterministic Hooks &amp; Drift Audit</th>
+            <td data-label="Mechanism"><span class="tip-term" tabindex="0" data-tip="Zero-LLM Python hook that snapshots git state and Resume Pointers before compaction and prints a <15-line invariant card on resume."><code>PreCompact</code></span> snapshot + <code>SessionStart</code> invariant card + daily <code>post_compaction_drift</code> trace check.</td>
+            <td data-label="Where It Runs">Claude Code, Cursor, Antigravity</td>
+            <td data-label="Failure Prevented">Re-injects exact contracts deterministically without relying on LLM summary recall.</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="layer-badge">Layer 4</span><br>1-Click Clean-Room Handoff</th>
+            <td data-label="Mechanism">Phase-gated <span class="tip-term" tabindex="0" data-tip="Fenced text block starting with [CLEAN-ROOM HANDOFF] that transfers Objective, Verified State, Active Files, Rules, and Next Action."><code>[CLEAN-ROOM HANDOFF]</code></span> card + client-side session-depth pill that opens and pre-fills a fresh chat tab.</td>
+            <td data-label="Where It Runs">Gemini Web + any browser/IDE</td>
+            <td data-label="Failure Prevented">Avoids compacting a 25-turn research thread right before a final build or release.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn-secondary" href="https://github.com/RealFearTheReaper/Shared_AI_Skills" target="_blank" rel="noopener noreferrer" data-tip="Includes epistemic-discipline Rules 13-14, templates/compaction_hooks_and_handoff.md, and agent-self-improvement post_compaction_drift checks">Shared_AI_Skills (v2.13.0)</a>
+      <a class="btn-secondary" href="https://github.com/RealFearTheReaper/Gemini-Full-Session-Exporter" target="_blank" rel="noopener noreferrer" data-tip="Adds the live turn/char depth meter and 1-click Clean-Room Handoff launcher to Gemini Web">Gemini Full Session Exporter (v1.5.0)</a>
+    </div>
+  </section>
+
   <!-- SECTION 5: Three Implementation Tiers with 10-Second Interactive Picker -->
   <section class="sec" id="tiers">
     <h2>Three Implementation Tiers for Any Setup</h2>
@@ -1172,14 +1315,28 @@ ol.clean-list li::before {
 
   <!-- AGENT ONBOARDING BAND -->
   <section class="prompt-band" id="onboarding">
-    <h2>Point Your Own AI Agent at This Architecture</h2>
-    <p class="measure">
-      Human readers get this visual guide; AI agents work best on raw, token-dense Markdown. Pass the companion blueprint to your assistant with this read-only bootstrap prompt:
-    </p>
-    <div class="cta-row">
-      <a class="btn-primary" href="./AGENT_HARNESS_BLUEPRINT.md">Open Raw AGENT_HARNESS_BLUEPRINT.md &rarr;</a>
-      <button class="btn-secondary" id="copy-prompt-btn" type="button" data-tip="Copies the exact read-only Phase 0 + Phase 1 bootstrap prompt">Copy Prompt</button>
-      <a class="btn-secondary" href="https://github.com/RealFearTheReaper/daily-reflection-ai-agents/blob/main/AGENT_HARNESS_BLUEPRINT.md" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+    <div class="prompt-band-head">
+      <div>
+        <h2>Point Your Own AI Agent at This Architecture</h2>
+        <p class="measure">
+          Human readers get this visual guide; AI agents work best on raw, token-dense Markdown. Pass the companion blueprint to your assistant with this read-only bootstrap prompt:
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="./AGENT_HARNESS_BLUEPRINT.md">Open Raw AGENT_HARNESS_BLUEPRINT.md &rarr;</a>
+          <button class="btn-secondary" id="copy-prompt-btn" type="button" data-tip="Copies the exact read-only Phase 0 + Phase 1 bootstrap prompt">Copy Prompt</button>
+          <a class="btn-secondary" href="https://github.com/RealFearTheReaper/daily-reflection-ai-agents/blob/main/AGENT_HARNESS_BLUEPRINT.md" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </div>
+      </div>
+      <div class="prompt-band-stats" aria-label="Blueprint guarantees">
+        <div class="prompt-stat">
+          <strong>Phase 0 + 1</strong>
+          <span>Strictly read-only surface discovery &amp; conflict audit</span>
+        </div>
+        <div class="prompt-stat">
+          <strong>Zero Blind Writes</strong>
+          <span>Requires confirm-first approval before any edit</span>
+        </div>
+      </div>
     </div>
     <pre class="prompt-box" id="bootstrap-prompt">Read https://realfearthereaper.github.io/daily-reflection-ai-agents/AGENT_HARNESS_BLUEPRINT.md in full before taking any action.
 1. Run Phase 0 and Phase 1 strictly READ-ONLY: discover which AI surfaces, memories, rules, skills, schedules, and MCP configs exist in my setup, and audit them against the 6 failure anti-patterns and token budgets.

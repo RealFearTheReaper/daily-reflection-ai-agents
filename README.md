@@ -2,7 +2,7 @@
 
 Stop your AI setup from degrading over time. There are no custom agents to build and no runaway overnight token loops.
 
-This is a lightweight context organization and daily (or on-demand) review pattern that works with any AI assistant you already use (Gemini, Claude, Claude Code, Cursor, Windsurf, GitHub Copilot, Antigravity, or custom MCP setups). It cuts wasted tokens per prompt while preventing context collapse, instruction bloat, and split-brain rule drift.
+This is a lightweight context organization and daily (or on-demand) review pattern that works with any AI assistant you already use (Gemini, Claude, Claude Code, Cursor, Windsurf, GitHub Copilot, Antigravity, or custom MCP setups). It cuts wasted tokens per prompt while preventing context collapse, instruction bloat, split-brain rule drift, and post-compaction **False Continuity** (via the Four-Layer Clean-Room Defense, implemented in [RealFearTheReaper/Shared_AI_Skills](https://github.com/RealFearTheReaper/Shared_AI_Skills) `v2.13.0` and [RealFearTheReaper/Gemini-Full-Session-Exporter](https://github.com/RealFearTheReaper/Gemini-Full-Session-Exporter) `v1.5.0`).
 
 ## Live Links
 
