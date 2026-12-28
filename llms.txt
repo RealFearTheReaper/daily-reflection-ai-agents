@@ -1,0 +1,7 @@
+# Moved: Gated Harness Engineering
+
+> Canonical index moved permanently to https://realfearthereaper.github.io/gated-harness-engineering/llms.txt
+
+- [Canonical llms.txt](https://realfearthereaper.github.io/gated-harness-engineering/llms.txt)
+- [Canonical Agent Blueprint](https://realfearthereaper.github.io/gated-harness-engineering/AGENT_HARNESS_BLUEPRINT.md)
+- [Canonical Study (HTML)](https://realfearthereaper.github.io/gated-harness-engineering/)
